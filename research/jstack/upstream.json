@@ -3,7 +3,7 @@
   "repository": "https://github.com/cursor/plugins.git",
   "branch": "main",
   "initialRevision": "ccb5507cec1546dc88135c1139c811e6c59115ba",
-  "reviewedThrough": "7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9",
+  "reviewedThrough": "4d5593ed7f5d978ab643800443aad3d8c131d289",
   "watchPaths": [
     "pstack",
     "harness/pstack",
@@ -1491,11 +1491,11 @@
       "from": "6b0300214a09fd6029cfb7077043125758cd1fd2",
       "to": "aaeb0ea3a0584995aa8f55ce44c6c5259414b896",
       "report": "research/jstack/upstream-reviews/2026-11-01.md",
-      "disposition": "defer",
+      "disposition": "keep",
       "paths": [
         "pstack/skills/statechart"
       ],
-      "reason": "Supersedes 2026-11-01-statechart, carrying its prerequisites forward. Adds native Windows support, CRLF TLC output parsing, mermaid rendering, janitor/kill helpers and tests. Reopen only with explicit visual-verification/manual-runtime setup scope; no execution or install authorized."
+      "reason": "Superseded by 2026-11-29-statechart for the later range through 4d5593e; original rationale retained in research/jstack/upstream-reviews/2026-11-01.md. Supersedes 2026-11-01-statechart, carrying its prerequisites forward. Adds native Windows support, CRLF TLC output parsing, mermaid rendering, janitor/kill helpers and tests. Reopen only with explicit visual-verification/manual-runtime setup scope; no execution or install authorized."
     },
     {
       "id": "2026-11-20-generated-harness",
@@ -1519,6 +1519,67 @@
         "README.md"
       ],
       "reason": "Only adds the third-party Sabre Developer Hub entry to the shared marketplace and root README. No pstack skill, generated distribution, watched tool, mapping or Benny content changed. Preserve current jstack behavior; reassess if discovery or a shipped dependency changes."
+    },
+    {
+      "id": "2026-11-29-reframe",
+      "from": "7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9",
+      "to": "4d5593ed7f5d978ab643800443aad3d8c131d289",
+      "report": "research/jstack/upstream-reviews/2026-11-29.md",
+      "disposition": "adapt",
+      "paths": [
+        "pstack/skills/reframe",
+        "pstack/skills/poteto-help/SKILL.md",
+        "pstack/docs/guide/02-poteto-mode.md",
+        "pstack/README.md"
+      ],
+      "reason": "New explicit-invocation /reframe teaches ranked expert terms with checked links, borrowed neighboring-field terms and a rewritten description; lists candidate problems first when the description is ambiguous. New upstream skills need user selection. If selected, port as jstack-reframe with the source body, jstack naming, disable-model-invocation kept as in Sharpen, a read-only/no-task boundary, the Help row, guide paragraph and catalog entry (58 to 59). Keep Statechart rows unavailable. Verify the docs check, packaging/discovery tests and a fresh-agent ambiguous and clear case with links opened, unconfirmed citations cut, no edits and no task execution."
+    },
+    {
+      "id": "2026-11-29-statechart",
+      "from": "7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9",
+      "to": "4d5593ed7f5d978ab643800443aad3d8c131d289",
+      "report": "research/jstack/upstream-reviews/2026-11-29.md",
+      "disposition": "defer",
+      "paths": [
+        "pstack/skills/statechart",
+        "pstack/docs/guide/06-verify-and-ship.md"
+      ],
+      "reason": "Supersedes 2026-11-20-statechart and carries its prerequisites forward. Adds Lean 4 proof compilation (lemma flowchart, proof tree, gap/axiom/native flags) pinned to Lean v4.34.1, resolved from LEAN_SYSROOT, PATH or a mise download, and in-place lake setup-file writes to the user's package. Reopen only with explicit visual-verification/manual-runtime setup scope, a user-installed toolchain path, scratch-copy execution and checks for both TLA+ and Lean outputs; no execution or install authorized."
+    },
+    {
+      "id": "2026-11-29-plugin-metadata",
+      "from": "7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9",
+      "to": "4d5593ed7f5d978ab643800443aad3d8c131d289",
+      "report": "research/jstack/upstream-reviews/2026-11-29.md",
+      "disposition": "keep",
+      "paths": [
+        "pstack/plugin.json",
+        "pstack/.cursor-plugin/plugin.json"
+      ],
+      "reason": "Version bump 0.15.46 to 0.15.49 only; jstack does not mirror pstack versions."
+    },
+    {
+      "id": "2026-11-29-shared-catalog",
+      "from": "7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9",
+      "to": "4d5593ed7f5d978ab643800443aad3d8c131d289",
+      "report": "research/jstack/upstream-reviews/2026-11-29.md",
+      "disposition": "keep",
+      "paths": [
+        ".cursor-plugin/marketplace.json",
+        "README.md"
+      ],
+      "reason": "Only adds third-party FreshBooks, Campfire, Easyship, Jobber and folk entries. No jstack mapping or dependency changed."
+    },
+    {
+      "id": "2026-11-29-generated-harness",
+      "from": "7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9",
+      "to": "4d5593ed7f5d978ab643800443aad3d8c131d289",
+      "report": "research/jstack/upstream-reviews/2026-11-29.md",
+      "disposition": "keep",
+      "paths": [
+        "harness/pstack"
+      ],
+      "reason": "All 100 generated paths pair with changed source: 97 byte-identical, and README, poteto-help and plugin.json carry the same hunks (plugin.json differs only in indentation). Portable jstack packaging stays; source groups carry the assessment."
     }
   ],
   "automationPacks": [
