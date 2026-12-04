@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "Use $jstack-reframe to teach me the expert words for what I'm building, with checked sources, and rewrite my description with them."
+policy:
+  allow_implicit_invocation: false

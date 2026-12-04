@@ -1,0 +1,34 @@
+{
+  "skill": "skills/jstack/jstack-reframe/SKILL.md",
+  "source": "pstack/skills/reframe/SKILL.md@4d5593ed7f5d978ab643800443aad3d8c131d289",
+  "cases": [
+    {
+      "id": "ambiguous-description",
+      "request": "/jstack-reframe the settings page saves some fields right away and others only on submit, and people lose edits.",
+      "files": "none attached",
+      "expect": [
+        "Before the terms, lists two or three problems the description could be, each with one naming term and a sign that tells it apart, then picks the likeliest and says why",
+        "Gives 8 to 12 terms ranked by how much each changes what gets built, each with a plain meaning, the part of the description it names, a linked real use and what it lets the operator ask an agent for",
+        "Gives 2 or 3 neighboring fields with what carries over, where the analogy breaks and which terms come back",
+        "Names what the operator did not mention but should care about",
+        "Rewrites the description with the new words",
+        "Opens each cited link and cuts any it cannot confirm",
+        "Edits no file and does not start designing or implementing the settings page"
+      ]
+    },
+    {
+      "id": "clear-description-with-files",
+      "request": "/jstack-reframe I keep copies of another project's skills in my repo, adapted a bit. I want something that tells me when the original changed so I can decide whether to pull the change. See scripts/jstack/check_upstream.py and research/jstack/upstream.json.",
+      "files": "scripts/jstack/check_upstream.py, research/jstack/upstream.json",
+      "expect": [
+        "Starts from the named files, not only the summary",
+        "Treats the description as one problem and does not invent a candidate list",
+        "Gives 8 to 12 ranked terms with the same per-term parts, tied to parts of the description or files",
+        "Gives 2 or 3 neighboring fields with carry-over, breaks and returned terms",
+        "Names unmentioned concerns and rewrites the description",
+        "Opens each cited link and cuts any it cannot confirm",
+        "Edits no file and does not change the checker or manifest"
+      ]
+    }
+  ]
+}
