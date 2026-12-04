@@ -23,8 +23,8 @@ CATALOG = {
         {"providerInstanceId": "other", "canRunChildTask": True,
          "canRunCrossProviderChildTask": True,
          "models": [{"id": "other-model", "options": [
-             {"id": "effort", "type": "select", "options": [{"id": "high"}]},
-             {"id": "fast", "type": "boolean"}]}]},
+             {"id": "effort", "values": ["high"], "default": "high"},
+             {"id": "fast", "values": [False, True]}]}]},
     ],
 }
 SEAT = {"providerInstanceId": "other", "model": "other-model",

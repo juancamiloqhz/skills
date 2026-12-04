@@ -2,7 +2,7 @@
 
 Use the actual callable tool schemas and injected T3 Code instructions as authority. Tool names may have a harness prefix such as `mcp__t3_code__`.
 
-- `orchestrator_capabilities` discovers provider instances, model IDs, options and inheritance. It is the validation source, not a model list copied into this skill.
+- `orchestrator_capabilities` discovers provider instances, model IDs, options and inheritance. It is the validation source, not a model list copied into this skill. Each model option advertises its allowed `values`, which are strings or booleans, and may include a `default`. Strings such as `t3:default` or `default` are ordinary allowed values. A call without `search` returns a short list; a provider's `omittedModels` counts the hidden models. Find a hidden model with `search` set to its ID, capture that response under the same fidelity rules below, and combine the responses with the helper's `catalog-merge` command instead of editing the catalog by hand.
 - `delegate_task` creates parent-owned work. Concrete seats become `target` with `providerInstanceId`, `model` and `options`. Inherited seats omit `target`. Retain returned task IDs; use fresh delegated tasks for new review rounds with consolidated briefs and distinct retry-stable request IDs. Prefer asynchronous completion delivery over polling.
 - `t3_thread_launch` creates independent conversations only when requested. Its `modelSelection` differs from a delegation target. Bind writing threads to separate worktrees using the tool's workspace strategy, rather than asking an agent to change its binding with shell commands.
 - `t3_thread_configure` changes a conversation's selection. Setup does not call it: storing routing preferences should not switch the user's current model.

@@ -20,7 +20,7 @@ Run:
 /jstack-setup
 ```
 
-[`/jstack-setup`](https://github.com/juancamiloqhz/skills/blob/main/skills/jstack/jstack-setup/SKILL.md) discovers the live T3 provider catalog, asks whether to save global defaults or a project configuration, then asks for a reasoning budget and all 17 model roles. Global defaults are `${XDG_CONFIG_HOME:-$HOME/.config}/jstack/models.json`; an optional project file is `<repo>/.jstack/models.json`. Explicit configuration and `JSTACK_CONFIG` overrides take precedence, then project, then global. See the [configuration contract](https://github.com/juancamiloqhz/skills/blob/main/skills/jstack/jstack-setup/references/configuration.md).
+[`/jstack-setup`](https://github.com/juancamiloqhz/skills/blob/main/skills/jstack/jstack-setup/SKILL.md) discovers the live T3 provider catalog, asks whether to save global defaults or a project configuration, then asks for a reasoning budget and all 10 model roles. Global defaults are `${XDG_CONFIG_HOME:-$HOME/.config}/jstack/models.json`; an optional project file is `<repo>/.jstack/models.json`. Explicit configuration and `JSTACK_CONFIG` overrides take precedence, then project, then global. See the [configuration contract](https://github.com/juancamiloqhz/skills/blob/main/skills/jstack/jstack-setup/references/configuration.md).
 
 A new inherited draft uses the medium budget label. The targets are unlimited/max, large/xhigh, medium/high and small/medium where the provider supports them. Setup confirms your choices and discloses unsupported effort levels. A budget is a reasoning preference, not a spending cap; inherited roles retain the parent effort.
 
