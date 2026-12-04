@@ -9,18 +9,20 @@ import sys
 import tempfile
 import unittest
 
-from models import RETIRED_ROLES, ROLES, atomic_write, read_json, resolve, template, validate
+from models import RETIRED_ROLES, ROLES, atomic_write, merge_catalogs, read_json, resolve, template, validate
 
 
 CATALOG = {"providers": [
     {"providerInstanceId": "codex", "canRunChildTask": True, "models": [
         {"id": "code-model", "options": [
-            {"id": "reasoningEffort", "type": "select", "options": [
-                {"id": "medium"}, {"id": "high"}]},
-            {"id": "fastMode", "type": "boolean"},
+            {"id": "reasoningEffort", "values": ["medium", "high"], "default": "medium"},
+            {"id": "fastMode", "values": [False, True]},
         ]},
         {"id": "review-model", "options": []},
-    ]},
+        {"id": "router", "options": [
+            {"id": "variant", "values": ["t3:default", "low", "high"], "default": "t3:default"},
+        ]},
+    ], "omittedModels": 2},
     {"providerInstanceId": "disabled", "canRunChildTask": False, "models": [
         {"id": "code-model", "options": []},
     ]},
@@ -89,6 +91,103 @@ class ModelsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(config, {"providers": []})
 
+    def test_live_catalog_option_values(self):
+        """T3 Code sends {id, values, default?}; values may be strings or booleans."""
+        accepted = [
+            ("code-model", {"reasoningEffort": "high"}),
+            ("code-model", {"fastMode": False}),
+            ("code-model", {"fastMode": True, "reasoningEffort": "medium"}),
+            ("router", {"variant": "t3:default"}),
+            ("router", {"variant": "low"}),
+            ("review-model", {}),
+        ]
+        for model, options in accepted:
+            with self.subTest(model=model, options=options):
+                config = template("medium")
+                config["roles"]["bug-fix"] = {"providerInstanceId": "codex", "model": model,
+                                              "options": options}
+                validate(config, CATALOG)
+        rejected = [
+            ({"reasoningEffort": "max"}, "unsupported reasoningEffort value 'max'"),
+            ({"fastMode": "true"}, "unsupported fastMode value 'true'"),
+            ({"fastMode": 1}, "unsupported fastMode value 1"),
+            ({"reasoningEffort": True}, "unsupported reasoningEffort value True"),
+        ]
+        for options, message in rejected:
+            with self.subTest(options=options):
+                config = template("medium")
+                config["roles"]["bug-fix"] = dict(SEAT, options=options)
+                with self.assertRaisesRegex(ValueError, message):
+                    validate(config, CATALOG)
+
+    def test_unknown_option_shape_fails_clearly(self):
+        legacy = {"id": "reasoningEffort", "type": "select", "options": [{"id": "high"}]}
+        for shape in (legacy, {"id": "reasoningEffort", "values": []},
+                      {"id": "reasoningEffort", "values": [{"id": "high"}]},
+                      {"id": "reasoningEffort", "values": "high"}):
+            with self.subTest(shape=shape):
+                catalog = copy.deepcopy(CATALOG)
+                catalog["providers"][0]["models"][0]["options"] = [shape]
+                config = template("medium")
+                config["roles"]["bug-fix"] = dict(SEAT, options={"reasoningEffort": "high"})
+                with self.assertRaisesRegex(ValueError, "unsupported catalog shape for option 'reasoningEffort'"):
+                    validate(config, catalog)
+
+    def test_malformed_catalog_entries_fail_as_value_errors(self):
+        catalog = copy.deepcopy(CATALOG)
+        catalog["providers"][0]["models"].insert(0, "not-a-model")
+        config = template("medium")
+        config["roles"]["bug-fix"] = copy.deepcopy(SEAT)
+        validate(config, catalog)
+        for bad in ({"providers": ["codex"]}, {"providers": [{"models": []}]}):
+            with self.subTest(bad=bad):
+                with self.assertRaisesRegex(ValueError, "providerInstanceId"):
+                    validate(config, bad)
+
+    def test_unavailable_model_mentions_hidden_models(self):
+        config = template("medium")
+        config["roles"]["bug-fix"] = dict(SEAT, model="hidden-model", options={})
+        with self.assertRaisesRegex(ValueError, "omits 2 models.*search.*catalog-merge"):
+            validate(config, CATALOG)
+        catalog = copy.deepcopy(CATALOG)
+        del catalog["providers"][0]["omittedModels"]
+        with self.assertRaises(ValueError) as caught:
+            validate(config, catalog)
+        self.assertNotIn("omits", str(caught.exception))
+
+    def test_merge_adds_searched_models_without_changing_entries(self):
+        hidden = {"id": "hidden-model", "options": [{"id": "reasoning", "values": ["low", "high"]}]}
+        search = {"providers": [
+            {"providerInstanceId": "codex", "canRunChildTask": True, "models": [
+                copy.deepcopy(CATALOG["providers"][0]["models"][0]), hidden]},
+            {"providerInstanceId": "disabled", "canRunChildTask": False, "models": []},
+        ]}
+        before = copy.deepcopy(CATALOG)
+        merged = merge_catalogs(CATALOG, [search, search])
+        self.assertEqual(CATALOG, before)
+        models = merged["providers"][0]["models"]
+        self.assertEqual([m["id"] for m in models], ["code-model", "review-model", "router", "hidden-model"])
+        self.assertEqual(models[-1], hidden)
+        self.assertEqual(merged["providers"][0]["omittedModels"], 2)
+        config = template("medium")
+        config["roles"]["bug-fix"] = {"providerInstanceId": "codex", "model": "hidden-model",
+                                      "options": {"reasoning": "high"}}
+        validate(config, merged)
+
+    def test_merge_rejects_conflicts_and_unknown_providers(self):
+        conflicting = copy.deepcopy(CATALOG["providers"][0]["models"][0])
+        conflicting["options"] = []
+        for search, message in (
+            ({"providers": [{"providerInstanceId": "codex", "models": [conflicting]}]},
+             "conflicting entries for 'code-model'"),
+            ({"providers": [{"providerInstanceId": "elsewhere", "models": []}]},
+             "provider 'elsewhere' is not in the base catalog"),
+            ({"models": []}, "unwrapped capabilities payload"),
+        ):
+            with self.subTest(message=message):
+                with self.assertRaisesRegex(ValueError, message):
+                    merge_catalogs(CATALOG, [search])
+
     def test_contract_errors_preserve_input(self):
         config = template("medium")
         config["roles"]["arena runners"] = []
@@ -155,6 +254,31 @@ class ModelsTest(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertIn("unavailable model", result.stderr)
             self.assertEqual(read_json(output), original)
+
+    def test_cli_catalog_merge_then_validate_hidden_seat(self):
+        script = str(Path(__file__).with_name("models.py"))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            base, search, merged, draft = (root / n for n in ("base.json", "search.json",
+                                                              "merged.json", "draft.json"))
+            base.write_text(json.dumps(CATALOG))
+            search.write_text(json.dumps({"providers": [{"providerInstanceId": "codex", "models": [
+                {"id": "hidden-model", "options": [{"id": "fastMode", "values": [False, True]}]}]}]}))
+            config = template("medium")
+            config["roles"]["bug-fix"] = {"providerInstanceId": "codex", "model": "hidden-model",
+                                          "options": {"fastMode": True}}
+            draft.write_text(json.dumps(config))
+            run = lambda *a: subprocess.run([sys.executable, script, *map(str, a)],
+                                            capture_output=True, text=True)
+            before = run("validate", draft, "--catalog", base)
+            self.assertEqual(before.returncode, 1)
+            self.assertIn("omits 2 models", before.stderr)
+            result = run("catalog-merge", base, search, "--output", merged)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)["addedModels"], 1)
+            self.assertEqual(read_json(base), CATALOG)
+            after = run("validate", draft, "--catalog", merged)
+            self.assertEqual(after.returncode, 0, after.stderr)
 
 
 class ConfigLookupTest(unittest.TestCase):

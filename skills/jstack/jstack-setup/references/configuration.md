@@ -6,6 +6,8 @@ Schema version 1 is owned by jstack, not T3 Code. The canonical role registry is
 
 ```sh
 python3 scripts/models.py template --preset medium > /tmp/jstack-draft.json
+python3 scripts/models.py catalog-merge /tmp/t3-catalog.json /tmp/t3-search-1.json \
+  --output /tmp/t3-catalog-merged.json
 python3 scripts/models.py validate /tmp/jstack-draft.json --catalog /tmp/t3-catalog.json
 python3 scripts/models.py write /tmp/jstack-draft.json \
   --catalog /tmp/t3-catalog.json --output /tmp/jstack-test/models.json
@@ -13,7 +15,7 @@ python3 scripts/models.py resolve /tmp/jstack-test/models.json \
   --catalog /tmp/t3-catalog.json --role 'judgment and prose'
 ```
 
-Locate bundled scripts relative to the installed skill directory. Relative configuration and catalog paths use the caller's working directory. The catalog file contains the unwrapped `orchestrator_capabilities` payload, not an MCP content wrapper or a permanent allowlist.
+Locate bundled scripts relative to the installed skill directory. Relative configuration and catalog paths use the caller's working directory. The catalog file contains the unwrapped `orchestrator_capabilities` payload, not an MCP content wrapper or a permanent allowlist. A concrete option value must be one of the option's advertised `values`, compared by type, so the string `"true"` never matches `true`. An option without a nonempty `values` list of strings or booleans is an unsupported catalog shape and fails with that message. `catalog-merge BASE SEARCH... --output FILE` adds the models from `search` responses to the short-list catalog. It copies each entry unchanged, keeps one copy per provider and model ID, and fails on a provider absent from the base or a model whose entries differ. An unavailable model on a provider that reports `omittedModels` names that possibility in its error.
 
 ## Configuration location and setup scope
 

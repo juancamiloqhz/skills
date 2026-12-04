@@ -48,7 +48,7 @@ Present the chosen scope and concrete file path, reasoning budget and target eff
 
 ### 4. Validate
 
-Prepare the proposed JSON and a temporary JSON copy of the full capabilities payload. Run the helper with Python 3 from the installed skill directory. Use `python3 scripts/models.py validate DRAFT --catalog CATALOG` to check the complete configuration, including every provider, model and option. Unavailable existing seats need an explicit replacement or inheritance choice; never silently substitute another paid model.
+Prepare the proposed JSON and a temporary JSON copy of the full capabilities payload. The default call returns a short list; a provider's `omittedModels` counts the models it hides. For each configured or proposed seat whose model is missing from that list, call `orchestrator_capabilities` with `search` set to the model ID, save each complete response the same way, and combine them with `python3 scripts/models.py catalog-merge CATALOG SEARCH... --output MERGED`. The merge copies entries unchanged and fails if the same model appears with different contents. Validate against `MERGED`. A model that the search does not return for that provider is unavailable. Run the helper with Python 3 from the installed skill directory. Use `python3 scripts/models.py validate DRAFT --catalog CATALOG` to check the complete configuration, including every provider, model and option. Unavailable existing seats need an explicit replacement or inheritance choice; never silently substitute another paid model.
 
 ### 5. Write the configuration
 

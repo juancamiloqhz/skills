@@ -2,6 +2,7 @@
 """Validate, save and resolve jstack selections using a live T3 Code catalog."""
 
 import argparse
+import copy
 import json
 import os
 from pathlib import Path
@@ -96,6 +97,18 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def check_option(label, key, spec, value):
+    # Live T3 catalogs advertise {"id", "values", "default"?}; values are strings or booleans.
+    values = spec.get("values")
+    require(isinstance(values, list) and values
+            and all(type(v) in (str, bool) for v in values),
+            f"{label}: unsupported catalog shape for option {key!r}; expected a nonempty "
+            "'values' list of strings or booleans (refresh the catalog from orchestrator_capabilities)")
+    # Compare by type too, so "true" never matches True and 1 never matches True.
+    require(any(type(v) is type(value) and v == value for v in values),
+            f"{label}: unsupported {key} value {value!r}; allowed: {values!r}")
+
+
 def validate_seat(seat, providers, label):
     require(isinstance(seat, dict), f"{label}: expected a seat object")
     if "alias" in seat:
@@ -108,20 +121,58 @@ def validate_seat(seat, providers, label):
     provider = providers.get(pid)
     require(provider is not None and provider.get("canRunChildTask") is True,
             f"{label}: unavailable provider {pid!r}")
-    model = next((m for m in provider.get("models", []) if m["id"] == mid), None)
-    require(model is not None, f"{label}: unavailable model {mid!r} on {pid!r}")
+    model = next((m for m in provider.get("models") or [] if isinstance(m, dict) and m.get("id") == mid), None)
+    hidden = provider.get("omittedModels")
+    require(model is not None, f"{label}: unavailable model {mid!r} on {pid!r}" + (
+        f"; it may only be hidden: the catalog's short list omits {hidden} "
+        f"model{'s' if hidden != 1 else ''} from this provider, so search orchestrator_capabilities "
+        f"for {mid!r} and, if it is found, add that result with catalog-merge"
+        if type(hidden) is int and hidden > 0 else ""))
     require(isinstance(options, dict), f"{label}: options must be an object")
-    advertised = {opt["id"]: opt for opt in model.get("options") or []}
+    advertised = {opt.get("id"): opt for opt in model.get("options") or [] if isinstance(opt, dict)}
     for key, value in options.items():
-        opt = advertised.get(key)
-        require(opt is not None, f"{label}: unadvertised option {key!r}")
-        if opt["type"] == "boolean":
-            require(type(value) is bool, f"{label}: {key} requires a boolean")
-        elif opt["type"] == "select":
-            require(isinstance(value, str) and value in [v["id"] for v in opt["options"]],
-                    f"{label}: unsupported {key} value {value!r}")
-        else:
-            raise ValueError(f"{label}: unsupported catalog option type {opt['type']!r}")
+        spec = advertised.get(key)
+        require(spec is not None, f"{label}: unadvertised option {key!r}")
+        check_option(label, key, spec, value)
+
+
+def provider_index(catalog, name):
+    require(isinstance(catalog, dict) and isinstance(catalog.get("providers"), list),
+            f"{name} must be the unwrapped capabilities payload")
+    index = {}
+    for provider in catalog["providers"]:
+        pid = provider.get("providerInstanceId") if isinstance(provider, dict) else None
+        require(isinstance(pid, str), f"{name}: provider without a providerInstanceId")
+        require(pid not in index, f"{name}: duplicate provider {pid!r}")
+        index[pid] = provider
+    return index
+
+
+def merge_catalogs(base, searches):
+    """Add models found by orchestrator_capabilities(search=...) to the short-list catalog.
+
+    Entries are copied unchanged and deduplicated by (providerInstanceId, model id). A model that
+    appears with different contents means the payloads came from different catalogs, so it fails.
+    """
+    merged = copy.deepcopy(base)
+    providers = provider_index(merged, "base catalog")
+    for number, search in enumerate(searches, 1):
+        name = f"search catalog {number}"
+        for pid, found in provider_index(search, name).items():
+            require(pid in providers, f"{name}: provider {pid!r} is not in the base catalog")
+            target = providers[pid]
+            target_models = target.setdefault("models", [])
+            known = {m.get("id"): m for m in target_models if isinstance(m, dict)}
+            for model in found.get("models") or []:
+                mid = model.get("id") if isinstance(model, dict) else None
+                require(isinstance(mid, str), f"{name}: model without an id on {pid!r}")
+                if mid in known:
+                    require(known[mid] == model, f"{name}: conflicting entries for {mid!r} on {pid!r}")
+                    continue
+                entry = copy.deepcopy(model)
+                target_models.append(entry)
+                known[mid] = entry
+    return merged
 
 
 def validate(config, catalog):
@@ -131,9 +182,7 @@ def validate(config, catalog):
             "unsupported schemaVersion")
     require(isinstance(config["preset"], str) and config["preset"] in PRESETS,
             "unknown reasoning preset")
-    require(isinstance(catalog, dict) and isinstance(catalog.get("providers"), list),
-            "catalog must be the unwrapped capabilities payload")
-    providers = {p["providerInstanceId"]: p for p in catalog["providers"]}
+    providers = provider_index(catalog, "catalog")
     roles = config["roles"]
     require(isinstance(roles, dict), "roles must be an object")
     missing = sorted(set(ROLES) - set(roles))
@@ -210,6 +259,10 @@ def main():
     selection.add_argument("--config")
     selection.add_argument("--scope", choices=("global", "project"))
     locator.add_argument("--project-root")
+    merger = commands.add_parser("catalog-merge")
+    merger.add_argument("base")
+    merger.add_argument("search", nargs="+")
+    merger.add_argument("--output", required=True)
     for name in ("validate", "write", "resolve"):
         sub = commands.add_parser(name)
         sub.add_argument("config", nargs="?" if name == "resolve" else None)
@@ -227,6 +280,13 @@ def main():
             result = template(args.preset)
         elif args.command == "locate":
             result = locate_config(args.config, args.project_root, args.scope)
+        elif args.command == "catalog-merge":
+            base = read_json(args.base)
+            merged = merge_catalogs(base, [read_json(path) for path in args.search])
+            atomic_write(args.output, merged)
+            count = lambda c: sum(len(p.get("models") or []) for p in c["providers"])
+            result = {"written": str(Path(args.output).expanduser()),
+                      "addedModels": count(merged) - count(base)}
         else:
             location = (locate_config(args.config, args.project_root)
                         if args.command == "resolve" else {"path": args.config})
@@ -244,8 +304,7 @@ def main():
                 if args.worker_override is not None:
                     require(args.role == "swarm workers", "worker override requires the swarm workers role")
                     seat = read_json(args.worker_override)
-                    providers = {p["providerInstanceId"]: p for p in catalog["providers"]}
-                    validate_seat(seat, providers, "worker override")
+                    validate_seat(seat, provider_index(catalog, "catalog"), "worker override")
                     result = [None if "alias" in seat else dict(seat)]
                 if args.with_source:
                     result = {"config": location["path"], "configSource": location["source"],
