@@ -42,7 +42,7 @@ Run in the batch 4 worktree on Linux with Node, Bun 1.4.2 and Python 3.
 - `python3 -B -m unittest discover -s scripts/jstack -p 'test_*.py'`: 95 tests OK, 3 skipped because `JSTACK_SKILLS_CLI` and `JSTACK_TEST_T3_RUNTIME` are unset.
 - `rg` over `skills/`, `README.md` and `research/jstack/README.md` for `orchestrate.md`, `scripts/orch`, `check-plan`, `23 playbooks`, `twenty-three` and `worker.md`: no matches. Remaining research matches are dated history or retirement notes.
 
-`scripts/jstack/check_upstream.py` needs a clean tree, so it runs after the commit; its result is in the PR description.
+`python3 -B scripts/jstack/check_upstream.py --cache-dir ~/.cache/jstack/upstream --head 4d5593ed7f5d978ab643800443aad3d8c131d289` on the clean committed tree (`ad36673`): exit 0, `status=changes`, report `03eb72dd1d14bfbd2c1f`, 202 changed files from `7a58391`, direct skill `jstack-juan-help`, 11 pending decisions, no missing sources. The 202 paths are the 2026-11-29 range that PR #152 records; this batch does not advance `reviewedThrough`.
 
 ## Behavior exercises
 
