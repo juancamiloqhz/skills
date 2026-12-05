@@ -73,7 +73,7 @@ For a quick status instead of an audit, run [`/jstack-ketchup`](https://github.c
 
 ## When the night holds a queue, not a task
 
-The contract above drives one task to one finish condition. Some nights hold more, a queue of independent changes or a whole program. Three playbooks scale the same trust up.
+The contract above drives one task to one finish condition. Some nights hold more, a queue of independent changes or a whole program. Two playbooks and one skill scale the same trust up.
 
 [Autopilot-full](https://github.com/juancamiloqhz/skills/blob/main/skills/jstack/jstack-juan-mode/playbooks/autopilot-full.md) runs a queue of independent PRs to merged. Each PR gets one owner agent that carries it from build through merge, and no owner merges on its own verdict. A swarm of fresh verifiers checks the owner's code-ready head. A later rebase or minor fix gets one fresh verifier, and only new behavior or a large new diff calls the full swarm again. Only a clean verdict on the patch that merges authorizes the merge:
 
@@ -81,21 +81,21 @@ The contract above drives one task to one finish condition. Some nights hold mor
 /jstack-juan-mode full autopilot on this queue. each item is independent. i want them merged by morning.
 ```
 
-[Autopilot-stack](https://github.com/juancamiloqhz/skills/blob/main/skills/jstack/jstack-juan-mode/playbooks/autopilot-stack.md) runs the same owner loop but ships nothing. You wake up to one linear base-branch stack with a verifier's verdict on every link, and you review and land it yourself. Pick it over Autopilot-full when the changes are coupled, or when you want your own eyes on the work before anything merges:
+[Autopilot-stack](https://github.com/juancamiloqhz/skills/blob/main/skills/jstack/jstack-juan-mode/playbooks/autopilot-stack.md) is Autopilot-full without the merge. You wake up to verified PRs, each with its verdict, and you review and land them yourself. A PR stacks only on a PR it builds on. Pick it over Autopilot-full when you want your own eyes on the work before anything merges:
 
 ```text
-/jstack-juan-mode autopilot these five changes but stack them, don't ship. i'll land the stack in the morning.
+/jstack-juan-mode autopilot these five changes, but don't merge. i'll land them in the morning.
 ```
 
-[Orchestrate](https://github.com/juancamiloqhz/skills/blob/main/skills/jstack/jstack-juan-mode/playbooks/orchestrate.md) is for a program that outlives any single agent: multi-day, many stacked PRs, fleets of subagents under one standing coordinator chat. The coordinator authors briefs, collects what its subagents finish, keeps the lowest unmerged PR green, and never writes code itself. It's deliberately heavy machinery. If one agent could finish the work in a session, the playbook itself routes you back to the overnight contract above:
+A whole program, such as a migration across many packages, has no playbook of its own. `/jstack-juan-mode` routes large or cross-cutting work to [`/jstack-figure-it-out`](https://github.com/juancamiloqhz/skills/blob/main/skills/jstack/jstack-figure-it-out/SKILL.md), which designs one rigorous run for it:
 
 ```text
-/jstack-juan-mode orchestrate the store migration. own it until every package is converted and merged. i'll check in twice a day.
+/jstack-juan-mode migrate every package to the new store. own it until each one is converted and merged. i'll check in twice a day.
 ```
 
 ## Run many projects in parallel
 
-T3 projects group work, while an ordinary coordinator conversation can own delegated tasks. Orchestrate uses that standing coordinator and its explicit briefs. New top-level conversations are created only when requested; child work uses the supported delegation tools and separate workspaces as needed. A project does not by itself promise cloud execution, shared access to every chat, or work continuing after a host shutdown. Provider recovery and wake behavior need actual evidence.
+T3 projects group work, while an ordinary coordinator conversation can own delegated tasks. Start your prompts to the coordinator with `/jstack-juan-mode`; each ordinary child it starts is told to read the mode in full first. New top-level conversations are created only when requested; child work uses the supported delegation tools and separate workspaces as needed. A project does not by itself promise cloud execution, shared access to every chat, or work continuing after a host shutdown. Provider recovery and wake behavior need actual evidence.
 
 A few habits help:
 

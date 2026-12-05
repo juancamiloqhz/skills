@@ -47,7 +47,7 @@ Jstack is adapted for T3 Code and uses the Agent Skills format. Configured deleg
 
 ## Start a task with `/jstack-juan-mode`
 
-`/jstack-juan-mode` matches the task to a playbook, copies the playbook's steps into the todo list, and runs the other skills as the steps need them. A step it skips stays in the list as `skip: <reason>`. A good prompt states the goal and how to tell it's done. It doesn't list skills, because a hand-written sequence tends to drop or reorder steps the playbook would keep. Read [`references/prompting.md`](references/prompting.md) before you help word one. [Guide page 2](docs/guide/02-juan-mode.md) has examples.
+`/jstack-juan-mode` matches the task to a playbook, copies the playbook's steps into the todo list, and runs the other skills as the steps need them. A good prompt states the goal and how to tell it's done. It doesn't list skills, because a hand-written sequence tends to drop or reorder steps the playbook would keep. Read [`references/prompting.md`](references/prompting.md) before you help word one. [Guide page 2](docs/guide/02-juan-mode.md) has examples.
 
 Explicit `/jstack-juan-mode` invocation activates it in this conversation until explicit opt-out. Task completion leaves it active; casual questions do not start a playbook. New conversations start inactive. Use "turn off juan-mode" to stop subsequent routing; stopping already requested work is a separate instruction.
 
@@ -101,13 +101,13 @@ Close calls:
 - `/jstack-arena` gives every worker the same brief and merges the best parts. `/jstack-swarm` splits work into slices or a race and returns one report.
 - `/jstack-interrogate` reviews the diff. `/jstack-blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 - `/jstack-recall` rebuilds context across recent chats. `/jstack-ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
-- `/jstack-figure-it-out` designs one rigorous run. The Orchestrate playbook runs a program that spans days and many PRs. The Autonomous run playbook drives one task to a finish condition.
+- `/jstack-figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
 
 External helpers and host integrations:
 
 - `/jstack-deslop`, `/jstack-control-cli`, and `/jstack-control-ui` ship as independent jstack packages. `/unslop` is an external dependency; discover it before use.
 - Cursor's `/loop` and `/create-skill` are not jstack commands. Use the discovered host authoring helper and explicitly authorized, supported wake mechanisms; never invent a scheduler.
-- jstack has no `/orchestrate` skill. Orchestrate is a `/jstack-juan-mode` playbook. If the slash menu shows `/orchestrate`, another plugin provides it.
+- jstack has no `/orchestrate` skill. If the slash menu shows `/orchestrate`, another plugin provides it.
 - Upstream Statechart and video catch-up remain deferred. They are not shipped jstack commands. For formal checks after a code change, follow the generated skill's coverage, sync and rerun instructions; for a read-only chat recap, use `/jstack-ketchup`.
 
 ## Playbooks and principles
@@ -121,7 +121,7 @@ Playbooks are step lists inside `/jstack-juan-mode`, not skills, so they have no
 - "full autopilot on this queue" runs Autopilot-full. "stack them, don't ship" runs Autopilot-stack.
 - "run the eval playbook" runs Eval.
 
-Without active `/jstack-juan-mode`, the host may select another workflow for the same phrase. The Playbooks section of [`jstack-juan-mode`](https://github.com/juancamiloqhz/skills/blob/main/skills/jstack/jstack-juan-mode/SKILL.md) lists every playbook and when it applies. [Guide page 6](docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.
+Without active `/jstack-juan-mode`, the host may select another workflow for the same phrase. The Playbooks section of [`jstack-juan-mode`](https://github.com/juancamiloqhz/skills/blob/main/skills/jstack/jstack-juan-mode/SKILL.md) lists every playbook. [Guide page 6](docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.
 
 Jstack has no separate planning skill. The host's available planning mode may work alongside it. For work that spans phases or stacked PRs, asking `/jstack-juan-mode` for a plan runs the [Multi-phase plan playbook](https://github.com/juancamiloqhz/skills/blob/main/skills/jstack/jstack-juan-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/jstack-architect` settles it in code first.
 

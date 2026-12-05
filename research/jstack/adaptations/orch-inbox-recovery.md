@@ -1,6 +1,8 @@
 # Recoverable Orchestrate inbox batches
 
-Source: `pstack/skills/poteto-mode/scripts/orch/` and `playbooks/orchestrate.md` at `11713c683fe4add4fd403ea880580abbc9e0875f`. Local implementation: [store.ts](../../../skills/jstack/jstack-juan-mode/scripts/orch/store.ts) and [orch.ts](../../../skills/jstack/jstack-juan-mode/scripts/orch/orch.ts). This implements the acknowledged handoff required by the [autonomy inventory](../juan-mode/autonomy-inventory.md#orchestrate), without enabling the final playbook.
+**Retired 2026-12-05.** The recoverable `orch` inbox was deleted with the Orchestrate playbook. Upstream deleted the Orchestrate playbook and its `orch` scripts between `6b0300214a09fd6029cfb7077043125758cd1fd2` and `aaeb0ea3a0584995aa8f55ce44c6c5259414b896`, and routes program-scale work to figure-it-out. The user chose to follow upstream in batch 4 ("retire Orchestrate"); see the [batch 4 record](../evaluations/upstream-batch-4-2026-12-05/README.md). The text below is historical. Links to removed files point to the last tree that shipped them, `962692d`. Evaluation records and the `~/.cache/jstack/orchestrate` pilot stores are kept unchanged.
+
+Source: `pstack/skills/poteto-mode/scripts/orch/` and `playbooks/orchestrate.md` at `11713c683fe4add4fd403ea880580abbc9e0875f`. Local implementation: [store.ts](https://github.com/juancamiloqhz/skills/blob/962692d428061126a0de2dd8da4b3de89f3279e4/skills/jstack/jstack-juan-mode/scripts/orch/store.ts) and [orch.ts](https://github.com/juancamiloqhz/skills/blob/962692d428061126a0de2dd8da4b3de89f3279e4/skills/jstack/jstack-juan-mode/scripts/orch/orch.ts). This implements the acknowledged handoff required by the [autonomy inventory](../juan-mode/autonomy-inventory.md#orchestrate), without enabling the final playbook.
 
 ## Why this differs from upstream
 

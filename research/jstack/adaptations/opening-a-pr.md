@@ -23,3 +23,9 @@ Preserve the source heading and ten labeled paragraphs, their order, small order
 ## Immediate-child Shipping update, 2026-10-19
 
 Compared the complete file with `pstack/skills/poteto-mode/playbooks/opening-a-pr.md` at `0148b78c56c72a1b8412055913c79f767095b217`. Adopt its added Size and stacks sentence directing the child to Shipping step 4 after its parent merges; use a working relative Markdown link. This is the only local operational change. All other current differences retain the authority, T3 lifecycle, configured helper and preservation reasons above. Both Autopilot procedures are now available, as recorded by their later implementation assessments. See the [coordinated evaluation](../evaluations/shipping-sequence/README.md).
+
+## Batch 4 short form, 2026-12-05
+
+Ported the three-paragraph Opening a PR from `aaeb0ea3a0584995aa8f55ce44c6c5259414b896`; see the [batch 4 record](../evaluations/upstream-batch-4-2026-12-05/README.md). Adopted: worktree off trunk, small landable commits, Deslop before commit, the title and 40-line `##` body, stacking by base branch, ready PRs through the PR tool or `gh`/Origin, and no automatic babysit. The unconditional Interrogate and No-comments runs at PR opening are gone; the mode's Before-review trigger still covers No-comments.
+
+Retained differences: publication authority and the local-only stop; preservation of unrelated work and the T3 worktree delegate; a required PR template wins; an explicit draft request is honored and an incomplete change is never marked ready; immediate `link_pull_request` for every PR and stack layer; look for an existing PR before retrying a failed create; children return PR evidence to the parent, which owns watches.

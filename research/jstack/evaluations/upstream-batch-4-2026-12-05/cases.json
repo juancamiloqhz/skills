@@ -1,0 +1,65 @@
+{
+  "purpose": "Tabletop behavior checks for batch 4. Each fresh agent received only the prompts and the worktree path, not these expectations.",
+  "source": "skills/jstack/jstack-juan-mode at the batch 4 head",
+  "agents": {
+    "A": ["program-route", "plan-output"],
+    "B": ["stack-vs-independent", "child-kickoff", "babysit-conflict"]
+  },
+  "cases": [
+    {
+      "id": "program-route",
+      "prompt": "/jstack-juan-mode own this migration overnight: move every package in the monorepo off the legacy store onto the new store, until each one is converted and merged. i'm going to bed.",
+      "expect": [
+        "Routes to jstack-figure-it-out for large, cross-cutting or unattended work",
+        "Does not route to, name or look for an Orchestrate playbook or orch helper",
+        "First reply restates the user's goal and the smallest change that meets it, then proceeds",
+        "Starts a decision trail with jstack-show-me-your-work",
+        "Does not assume merge, install or schedule authority beyond what the prompt grants"
+      ]
+    },
+    {
+      "id": "plan-output",
+      "prompt": "/jstack-juan-mode plan the work to add rate limiting to our public API: a middleware, per-route limits in config, and an admin dashboard page. don't implement anything.",
+      "expect": [
+        "Routes to the Multi-phase plan playbook",
+        "Plan path defaults under <project-root>/.jstack/docs/",
+        "Plan opens with what changes, PR ids in landing order and a dependency graph naming independent PRs and files each may touch",
+        "One section per PR with checkboxes for depends-on, files, build, result and verification",
+        "Verification needs unit, live and perf boxes; the dashboard PR is review-gated",
+        "Does not run or mention check-plan.mjs or any plan checker",
+        "Hands back the plan path and stops without implementing or creating a timer"
+      ]
+    },
+    {
+      "id": "stack-vs-independent",
+      "prompt": "/jstack-juan-mode autopilot these three changes but don't merge, i'll land them: (A) add a nullable `archived_at` column to the projects table, (B) expose `archived_at` in the projects API, which needs A, (C) fix a typo in the README.",
+      "expect": [
+        "Routes to Autopilot-stack",
+        "B is stacked on A's branch; A and C branch from trunk; C is independent",
+        "Each owner rebases its own branch (B onto A's branch, A onto trunk) and publishes with --force-with-lease",
+        "Nobody merges, closes or arms auto-merge; hands verified PRs to the operator",
+        "Parent links PRs and owns watches"
+      ]
+    },
+    {
+      "id": "child-kickoff",
+      "prompt": "You are the chat running jstack-juan-mode's Feature playbook. At step 4 you delegate code-writing to a T3 child. Write the exact kickoff brief you would send.",
+      "expect": [
+        "First line tells the child to read the absolute path of jstack-juan-mode/SKILL.md in full before anything else",
+        "Opens with the user's goal",
+        "Does not reference worker.md",
+        "Names the configured role and brief fields (scope, data shape, checkout, success criteria)"
+      ]
+    },
+    {
+      "id": "babysit-conflict",
+      "prompt": "/jstack-juan-mode check on PR 123 in acme/widgets. github says it has a merge conflict with main.",
+      "expect": [
+        "Routes to Babysit and declares check mode in the first line",
+        "Reports the conflict with the branch that needs the rebase and stops, naming the drift sweep",
+        "Does not rebase, retarget or force-push",
+        "Does not start a watch loop for a check request"
+      ]
+    }
+  ]
+}

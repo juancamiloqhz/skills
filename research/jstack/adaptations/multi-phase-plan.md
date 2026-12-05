@@ -1,6 +1,6 @@
 # Multi-phase plan adaptation
 
-Source: `pstack/skills/poteto-mode/playbooks/multi-phase-plan.md` and `scripts/check-plan.mjs` at `11713c683fe4add4fd403ea880580abbc9e0875f`. Local: [procedure](../../../skills/jstack/jstack-juan-mode/playbooks/multi-phase-plan.md) and [checker](../../../skills/jstack/jstack-juan-mode/scripts/check-plan.mjs).
+Source: `pstack/skills/poteto-mode/playbooks/multi-phase-plan.md` and `scripts/check-plan.mjs` at `11713c683fe4add4fd403ea880580abbc9e0875f`. Local: [procedure](../../../skills/jstack/jstack-juan-mode/playbooks/multi-phase-plan.md) and [checker](https://github.com/juancamiloqhz/skills/blob/962692d428061126a0de2dd8da4b3de89f3279e4/skills/jstack/jstack-juan-mode/scripts/check-plan.mjs), retired in batch 4.
 
 Preserve all seven steps, the complete inline skeleton, heading and sub-block order, ten numbered live lanes per PR, screenshot and pass-predicate requirements, trunk regression, dual-sided performance evidence, review gates and handback. Preserve the source tick prompt except its source-read location. The package MIT notice remains unchanged. This is an internal procedure, not a new standalone skill.
 
@@ -30,3 +30,9 @@ The [coordinated evaluation](../evaluations/autopilot-update/README.md) exercise
 ## Inline-code update, 2026-10-25
 
 The [selected upstream tool update](../evaluations/upstream-tool-fixes/README.md) adopts the matching multi-backtick inline-span matcher and its tests from `99b609a72323b70204eab407c622f436e858e112`. The existing fence scanner, scheduling markers and structural rules remain. Its source comparison and executable regressions cover valid literals and checked prose outside or after unmatched spans. This does not implement another reviewed recommendation or change the original package pin.
+
+## Batch 4 short form and checker retirement, 2026-12-05
+
+Ported upstream's five-step Multi-phase plan from `aaeb0ea3a0584995aa8f55ce44c6c5259414b896` (decisions `2026-11-20-coordination-playbooks` and `2026-11-20-plan-check-retired`); see the [batch 4 record](../evaluations/upstream-batch-4-2026-12-05/README.md). The inline skeleton, ten live lanes, boot recipe, hourly audit, Appendix A to D and `scripts/check-plan.mjs` with its test are gone, as upstream removed them. The plan now opens with what changes, PR ids in landing order and the dependency graph, then one checkbox section per PR. The tables above describe the retired long form.
+
+Retained differences: planning grants no execution, publication, merge, installation or schedule; prototypes stay within the authorized exploration scope; the default `<project-root>/.jstack/docs/` plan store with preserved existing plans; and "Do not create a timer while writing the plan". The `swarm workers` and live-lane wording left with the skeleton; Autopilot-full still resolves `swarm workers` for its verifiers.

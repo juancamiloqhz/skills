@@ -22,3 +22,7 @@ The shared-state checkpoint is planning for execution, not a benchmark or perfor
 The mode manifest adds Arena, Interrogate, Model the Domain and Separate Before Serializing Shared State as direct context. These source paths are already watched. All 44 mappings, source pins, watches, decisions and reviewed checkpoint remain unchanged. No runtime resolver or model-schema changes.
 
 [Source comparison and evaluation](../evaluations/feature/README.md) distinguish the isolated two-seat fixture configuration from the user's unchanged one-seat global configuration. Inherited seats provide separate contexts, not model-family diversity. Historical evaluations retain their original gaps and snapshots; supplying the checkpoint now does not retroactively complete them.
+
+## Batch 4 mode core, 2026-12-05
+
+Step 4 drops "Comments per **Comments**" because the mode's Comments section is gone, as upstream removed both at `aaeb0ea3a0584995aa8f55ce44c6c5259414b896`. A fresh-agent exercise found the dangling reference; see the [batch 4 record](../evaluations/upstream-batch-4-2026-12-05/README.md). No other step changes.

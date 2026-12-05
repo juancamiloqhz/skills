@@ -14,3 +14,9 @@ Preserve the current four overrides, their exact headings/order, the Full inheri
 | Reply | Use Full's complete-helper discovery and missing-proof handling, root record, PR-link reconciliation, unwatch and owned-schedule teardown. | T3 lifecycle and explicit-only helper constraints. No renderer, installed helper call or unattended wake is newly verified. |
 
 [Current coordinated evaluation](../evaluations/autopilot-update/README.md) records source differences and tests. The procedure is an internal playbook, not a new standalone skill, and does not change model configuration or install anything.
+
+## Batch 4 short form, 2026-12-05
+
+Ported upstream's two-step Autopilot-stack from `aaeb0ea3a0584995aa8f55ce44c6c5259414b896`; see the [batch 4 record](../evaluations/upstream-batch-4-2026-12-05/README.md). The route is now "Autopilot-full without the merge": stop at verified, nobody pushes after handoff without the operator's go, and a PR stacks only on a PR it builds on. Each owner rebases onto its parent's branch and restacks after a lower head moves, with patch-id carrying a verdict. This replaces the earlier jstack text in which the root was the only topology writer and owners reported STACK-READY.
+
+Retained differences: reading for authoring does not start a program; no root or owner merges, closes or arms auto-merge under this route, even under a broader grant; verdicts are published only within PR-comment authority; the handoff alone does not start Shipping; a T3 worktree starts from committed state, so the owner's base is confirmed before it builds; PR links are reconciled and watches removed on handoff.

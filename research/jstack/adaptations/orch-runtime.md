@@ -1,8 +1,10 @@
 # Orchestrate runtime foundation
 
+**Retired 2026-12-05.** The `orch` helper was deleted with the Orchestrate playbook. Upstream deleted the Orchestrate playbook and its `orch` scripts between `6b0300214a09fd6029cfb7077043125758cd1fd2` and `aaeb0ea3a0584995aa8f55ce44c6c5259414b896`, and routes program-scale work to figure-it-out. The user chose to follow upstream in batch 4 ("retire Orchestrate"); see the [batch 4 record](../evaluations/upstream-batch-4-2026-12-05/README.md). The text below is historical. Links to removed files point to the last tree that shipped them, `962692d`. Evaluation records and the `~/.cache/jstack/orchestrate` pilot stores are kept unchanged.
+
 Historical PR #70 assessment. The subsequent [GitHub frontier adaptation](orch-frontier.md) replaces the Graphite reader described here. Other state-helper and recovery limits remain.
 
-Source: `pstack/skills/poteto-mode/scripts/orch/` at `11713c683fe4add4fd403ea880580abbc9e0875f`. Local: [scripts/orch](../../../skills/jstack/jstack-juan-mode/scripts/orch). This is a dependency port, not activation of Orchestrate. The bundle still provides 22 of 23 playbook procedures.
+Source: `pstack/skills/poteto-mode/scripts/orch/` at `11713c683fe4add4fd403ea880580abbc9e0875f`. Local: [scripts/orch](https://github.com/juancamiloqhz/skills/tree/962692d428061126a0de2dd8da4b3de89f3279e4/skills/jstack/jstack-juan-mode/scripts/orch). This is a dependency port, not activation of Orchestrate. The bundle still provides 22 of 23 playbook procedures.
 
 Preserve the source module boundaries, command names, TSV/JSON formats, exit codes, verdict categories, store locking, status derivation and Graphite discovery. `store.ts` and `orch.test.ts` are byte-identical to the pin. Historical fixture names inside tests remain source examples. No additional skill, configuration role or manifest mapping is needed because the existing juan-mode mapping covers its scripts directory.
 
