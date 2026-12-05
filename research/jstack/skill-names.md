@@ -155,6 +155,12 @@ npx skills add juancamiloqhz/skills --skill jstack-create-formal-verification-sk
 
 For example, ask `$jstack-create-formal-verification-skill Check that two workers cannot hold our lease at once. Leave product code unchanged.` It selects an available verifier, states bounds and assumptions, demonstrates a failing broken variant and leaves a project-local skill for reruns. Missing tools leave a draft; installation remains manual. Generated skills also receive the existing automatic Claude directory link, with conflicts preserved. This entrypoint adds no model role or automatic Juan-mode trigger. Refresh the provider catalog after installation. See [evaluation and limits](evaluations/formal-verification/README.md).
 
+`jstack-reframe` teaches the expert words for what you are building and rewrites your description with them. It has no former jstack name. After merge, install it manually in your usual scope:
+
+```sh
+npx skills add juancamiloqhz/skills --skill jstack-reframe
+```
+
 ## Formal maintenance addition
 
 After merge, install manually with `npx skills add juancamiloqhz/skills --skill jstack-maintain-formal-verification-skill` and refresh the provider catalog. It is a standalone explicit entrypoint with no former jstack name to remove, no new model role and no automatic Juan-mode activation.
