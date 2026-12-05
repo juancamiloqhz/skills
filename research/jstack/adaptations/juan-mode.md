@@ -6,7 +6,7 @@ Adapted from [poteto-mode](https://github.com/cursor/plugins/blob/11713c683fe4ad
 
 ## Current playbook coverage
 
-All 23 playbook procedures are now available with bounded evaluations, including the [Orchestrate release](../evaluations/orchestrate-release/README.md). The [complete coverage audit](../coverage-audits/2026-10-18/README.md) distinguishes this old-pin implementation milestone from current upstream parity: 32 mode paths have changed since the recorded pin. The restoration tables and staged additions below are historical records; their pending counts are not current availability statements. Source pins and the reviewed checkpoint remain unchanged.
+All 22 playbook procedures are available with bounded evaluations. Orchestrate shipped as a 23rd procedure from 2026-10-18 ([release](../evaluations/orchestrate-release/README.md)) until batch 4 retired it on 2026-12-05, following upstream. The entrypoint now follows upstream's mode core at `aaeb0ea3a0584995aa8f55ce44c6c5259414b896`; see [Batch 4 mode core](#batch-4-mode-core-2026-12-05). The [complete coverage audit](../coverage-audits/2026-10-18/README.md) distinguishes this old-pin implementation milestone from current upstream parity: 32 mode paths have changed since the recorded pin. The restoration tables and staged additions below are historical records; their pending counts are not current availability statements. Source pins and the reviewed checkpoint remain unchanged.
 
 ## Current principle summaries
 
@@ -156,3 +156,25 @@ The [draft procedure](orchestrate.md) preserves upstream structure and connects 
 ## Orchestrate availability, 2026-10-18
 
 The availability text now includes Orchestrate, completing 23 procedures. The standing-program trigger is unchanged; its former draft block is removed. No activation, role selection or authority behavior changes. See the [release assessment](../evaluations/orchestrate-release/README.md) and [pinned-source comparison](../evaluations/orchestrate-release/source-comparison.json).
+
+## Batch 4 mode core, 2026-12-05
+
+The entrypoint now follows poteto-mode `SKILL.md` at `aaeb0ea3a0584995aa8f55ce44c6c5259414b896` (decision `2026-11-20-mode-core`). The manifest pin `adaptedFrom` stays `11713c683fe4add4fd403ea880580abbc9e0875f` until the batch is merged and recorded. The [batch 4 record](../evaluations/upstream-batch-4-2026-12-05/README.md) holds the source comparison and behavior checks. User decision for this batch: "retire Orchestrate, decline worker.md, keep hardest tasks".
+
+Adopted from upstream: the eleven short triggers, with the first-message goal restatement and the one-line data-shape, prose, cleanup, measurement, PR-status, bot-review and decision-trail routes; the shorter Writing the reply paragraph; removal of the Comments section, the skip-reason rule, the throughput-checkpoint and broken-skill triggers, the How route and the per-playbook descriptions; the bare playbook list in upstream order with "Authoring a skill" as its name; figure-it-out for large, cross-cutting or unattended work and for tasks no playbook fits; the shorter fresh-subagent rule; and removal of the Orchestrate route.
+
+| Area | Retained jstack difference | Reason |
+| --- | --- | --- |
+| Introduction | Activation until opt-out and the conversation-state reference. Catalog discovery by exact `jstack-` name, package identity, manual install commands and incomplete gates replace upstream's sibling-path line. | Recorded naming and activation decisions; independently installed packages need not be siblings. |
+| Child kickoff trigger | Upstream's trigger tells every agent to read `worker.md` first. Jstack keeps the same slot but names this `SKILL.md`, read in full, plus the execution brief fields. Routed workflow skills keep their own briefs. | worker.md declined (below). Jstack children already read the full mode. |
+| Trigger names | Helpers use their `jstack-` names. `/deslop`, `control-ui` and `control-cli` from `cursor-team-kit` become the shipped `jstack-deslop`, `jstack-control-ui` and `jstack-control-cli`. The PR-status trigger names an unrelated same-name host skill instead of Cursor's built-in. | Naming decision and actual T3 catalog. |
+| Bot review trigger | Adds "within the requested review and reply authority". | Replies and resolutions are external actions governed by task authority. |
+| Principles, Autonomy | Unchanged from the previous jstack adaptation. Upstream did not change these sections in this range. | No source change. |
+| Subagents | Keeps the T3 ordinary-child rule, configured preflight, saved roles, `hardest tasks` routing and "a different model" for second opinions. Upstream's Opus-first defaults, Fable exception, xhigh cap, `-fast` slug rule and vendor-based second opinion are not adopted. | User decision: keep `hardest tasks`. Batch 5 owns model routing, the xhigh cap and the vendor judge (`2026-11-20-model-routing`, `2026-11-20-review-vendor`). |
+| Fresh subagents | Adds "Name that retained state" and "T3 delegated review rounds always use a fresh task". | T3 orchestration contract for review rounds. |
+| Writing the reply | Adds one sentence distinguishing completed, incomplete, blocked, paused and cancelled work, naming unverified runtime claims, and noting that completion leaves activation intact. | Recorded activation and honest-completion requirements. |
+| Playbooks | Each list entry is a relative link instead of a bare name. "Copy its steps into the host task list" replaces the todolist tool. Adds "Preserve a planning-only request or named checkpoint through that route". | `scripts/jstack/check_docs.mjs` requires the mode to link every playbook file. Host tool naming. Explicit user checkpoints. |
+
+**worker.md declined.** Upstream adds `poteto-mode/worker.md`, an operator-rules file every kickoff must load first. The user declined it for jstack. Jstack children already read the full mode, so the file adds no reach. Its clauses also conflict with jstack authority rules: "Open every PR ready for review, never as a draft" overrides an explicit draft request; "Never call a tool that shows a person a question" and "Stop only for a deploy, deleted data, a force-push to a shared branch, or a message to someone outside the run" remove user checkpoints and the merge, install and publication gates; "Add no check, gate, sign-off or review round above it" conflicts with required verification gates. Reopen only with a user decision and a jstack-authority rewrite.
+
+The `hardest tasks` role and its routing stay exactly as before; setup still saves ten roles.

@@ -36,7 +36,6 @@
         "pstack/skills/unslop",
         "pstack/skills/no-comments",
         "pstack/agents/comment-sicko.md",
-        "pstack/skills/how",
         "pstack/skills/why",
         "pstack/skills/architect",
         "pstack/skills/principle-exhaust-the-design-space",
@@ -1395,7 +1394,7 @@
         "pstack/skills/poteto-mode/SKILL.md",
         "pstack/skills/poteto-mode/worker.md"
       ],
-      "reason": "Supersedes 2026-11-01-mode-entry. Triggers cut to 10 lines, How route and Comments section removed, bare playbook list, Orchestrate removed, Opus-first model text, and a new worker.md operator-rules file every kickoff must load. Port the shorter structure keeping jstack catalog discovery, authority, T3 lifecycle and saved roles. worker.md rules (never ask, stop only for listed actions, always-ready PRs) conflict with user gates and need a user decision and jstack-authority rewrite. Verify bare-name routing prompts, first/final messages, child kickoffs, inactive mode and rejected selection."
+      "reason": "Supersedes 2026-11-01-mode-entry. Triggers cut to 10 lines, How route and Comments section removed, bare playbook list, Orchestrate removed, Opus-first model text, and a new worker.md operator-rules file every kickoff must load. Port the shorter structure keeping jstack catalog discovery, authority, T3 lifecycle and saved roles. worker.md rules (never ask, stop only for listed actions, always-ready PRs) conflict with user gates and need a user decision and jstack-authority rewrite. Verify bare-name routing prompts, first/final messages, child kickoffs, inactive mode and rejected selection. User decision 2026-12-05 (batch 4): \"retire Orchestrate, decline worker.md, keep hardest tasks\". Implemented in batch 4: eleven short triggers with first-message goal restatement, figure-it-out routing for large or unattended work, no How route, Comments section or skip reason, shorter reply and fresh-subagent text, and a linked playbook list (check_docs requires links). worker.md and its kickoff trigger are declined: jstack children already read the full mode, and worker.md's always-ready-PR, no-question and narrow-stop clauses conflict with jstack authority rules; the kickoff trigger names SKILL.md instead. hardest tasks and its routing stay unchanged; Opus-first defaults, the Fable exception, the xhigh cap and vendor second opinions stay with batch 5. Record: research/jstack/evaluations/upstream-batch-4-2026-12-05/README.md."
     },
     {
       "id": "2026-11-20-orchestrate-retired",
@@ -1406,7 +1405,7 @@
       "paths": [
         "pstack/skills/poteto-mode/playbooks/orchestrate.md"
       ],
-      "reason": "Supersedes 2026-11-01-orchestrate. Upstream deletes the playbook and routes program-scale work to figure-it-out. Deleting the shipped, piloted jstack Orchestrate and orch helper needs explicit user confirmation; keeping it is a recorded jstack-only divergence. If retired, migrate every caller (mode, multi-phase-plan, execution reference, Help/guide, setup, README) and delete playbook and scripts/orch in one PR, keeping evaluations and user stores. Verify no remaining callers, watch-pr tests and figure-it-out routing."
+      "reason": "Supersedes 2026-11-01-orchestrate. Upstream deletes the playbook and routes program-scale work to figure-it-out. Deleting the shipped, piloted jstack Orchestrate and orch helper needs explicit user confirmation; keeping it is a recorded jstack-only divergence. If retired, migrate every caller (mode, multi-phase-plan, execution reference, Help/guide, setup, README) and delete playbook and scripts/orch in one PR, keeping evaluations and user stores. Verify no remaining callers, watch-pr tests and figure-it-out routing. User decision 2026-12-05 (batch 4): retire Orchestrate, following upstream. Implemented in batch 4: deleted playbooks/orchestrate.md, scripts/orch and its tests, the orch package.json entries and the execution reference's completion-reconciliation section; migrated mode, multi-phase-plan, setup, Help, guide 07, README and current research claims to figure-it-out and 22 playbooks. Evaluations, upstream reviews and ~/.cache/jstack/orchestrate pilot stores are kept. Record: research/jstack/evaluations/upstream-batch-4-2026-12-05/README.md."
     },
     {
       "id": "2026-11-20-plan-check-retired",
@@ -1419,7 +1418,7 @@
         "pstack/skills/poteto-mode/scripts/check-plan.test.ts",
         "pstack/skills/poteto-mode/scripts/package.json"
       ],
-      "reason": "Upstream deletes check-plan with the shorter Multi-phase plan; test becomes watch-pr only. Local multi-phase-plan step 6 runs the port. Delete only together with coordination-playbooks; orch test entries follow orchestrate-retired. Keep evaluation records."
+      "reason": "Upstream deletes check-plan with the shorter Multi-phase plan; test becomes watch-pr only. Local multi-phase-plan step 6 runs the port. Delete only together with coordination-playbooks; orch test entries follow orchestrate-retired. Keep evaluation records. Implemented in batch 4 with coordination-playbooks: deleted scripts/check-plan.mjs and check-plan.test.ts; package.json test is now watch-pr only. Record: research/jstack/evaluations/upstream-batch-4-2026-12-05/README.md."
     },
     {
       "id": "2026-11-20-coordination-playbooks",
@@ -1434,7 +1433,7 @@
         "pstack/skills/poteto-mode/playbooks/multi-phase-plan.md",
         "pstack/skills/poteto-mode/playbooks/opening-a-pr.md"
       ],
-      "reason": "Supersedes 2026-11-01-autopilot-coordination. Multi-phase plan, Babysit and Opening a PR are cut to short forms; owner rebase moves to Autopilot-full. Take the shorter structures and the prior range's coordination semantics, keeping T3 link/watch tools, parent-owned watches, readiness and authority text. Verify independent/dependent PRs, stopped handoff, conflict report and plan output without check-plan."
+      "reason": "Supersedes 2026-11-01-autopilot-coordination. Multi-phase plan, Babysit and Opening a PR are cut to short forms; owner rebase moves to Autopilot-full. Take the shorter structures and the prior range's coordination semantics, keeping T3 link/watch tools, parent-owned watches, readiness and authority text. Verify independent/dependent PRs, stopped handoff, conflict report and plan output without check-plan. Implemented in batch 4: short Babysit, Opening a PR and Multi-phase plan; owner force-with-lease rebase in Autopilot-full step 2 with the prior-range concurrent-file, finished-unit, wording-only and demonstrated-blocker rules; two-step Autopilot-stack with owner restacks; Shipping step 5 --stack-prs wording. Kept link_pull_request and parent-owned watches, authority and readiness text, honored draft requests, the .jstack/docs plan store and configured swarm workers for Autopilot verifiers. Record: research/jstack/evaluations/upstream-batch-4-2026-12-05/README.md."
     },
     {
       "id": "2026-11-20-engineering-playbooks",
@@ -1457,7 +1456,7 @@
         "pstack/skills/poteto-mode/playbooks/trace-forensics.md",
         "pstack/skills/poteto-mode/playbooks/worktree-cleanup.md"
       ],
-      "reason": "Removes fast/standard speed wording and grok default slugs, which jstack never had; Shipping already uses T3 watches; Eval dispatcher slug belongs to model-routing. Contingent wording (How to direct trace, architect shape, Comments) follows how-one-file, architect-one-file and mode-core. 2026-11-01-autonomous-goal remains pending and unchanged."
+      "reason": "Removes fast/standard speed wording and grok default slugs, which jstack never had; Shipping already uses T3 watches; Eval dispatcher slug belongs to model-routing. Contingent wording (How to direct trace, architect shape, Comments) follows how-one-file, architect-one-file and mode-core. 2026-11-01-autonomous-goal remains pending and unchanged. Batch 4 note: Shipping step 5's --stack-prs wording was ported with coordination-playbooks; Feature step 4 drops 'Comments per **Comments**' because mode-core removes that section; How references were already gone locally. No other engineering playbook changed."
     },
     {
       "id": "2026-11-20-help-guide",
@@ -1470,7 +1469,7 @@
         "pstack/README.md",
         "pstack/docs/guide"
       ],
-      "reason": "Supersedes 2026-11-01-help-guide. Playbook count 23 to 22, skip reason removed, worker.md and figure-it-out routing, How route removed, Babysit/Opening descriptions and model defaults. Update with each implementation batch, keeping configured-model wording and Statechart/video unavailable. Verify Help recipes against actual behavior and the docs check."
+      "reason": "Supersedes 2026-11-01-help-guide. Playbook count 23 to 22, skip reason removed, worker.md and figure-it-out routing, How route removed, Babysit/Opening descriptions and model defaults. Update with each implementation batch, keeping configured-model wording and Statechart/video unavailable. Verify Help recipes against actual behavior and the docs check. Batch 4 update: 22 playbooks, no Orchestrate rows or skip reason, figure-it-out for whole programs in guide 07, short Babysit/Opening/Multi-phase plan descriptions; worker.md sentence replaced by the jstack child rule because worker.md was declined. Configured-model wording, Statechart and video unavailable stay. Model-default wording remains for batch 5. Record: research/jstack/evaluations/upstream-batch-4-2026-12-05/README.md."
     },
     {
       "id": "2026-11-20-harness-doc",

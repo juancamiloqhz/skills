@@ -41,3 +41,7 @@ The [evaluation](../evaluations/help/README.md) records source comparison, four 
 ## Make bot UI availability
 
 The pending upstream-only row and guide paragraph now link the shipped explicit `jstack-make-bot-ui` entrypoint. Its bundled action is fixed PR status; other buttons need implementation and verification. The guide explains where the optional page lives and that normal tasks do not require one. [Make bot UI adaptation](make-bot-ui.md) records its T3/runtime differences and evidence. No help section was removed or reordered.
+
+## Batch 4 Help and guide, 2026-12-05
+
+Updated with batch 4 (decision `2026-11-20-help-guide`); see the [batch 4 record](../evaluations/upstream-batch-4-2026-12-05/README.md). The playbook count moves from 23 to 22. The Orchestrate bullets, the skip-reason sentences and the guide 07 Orchestrate section are gone; guide 07 now routes a whole program to `/jstack-figure-it-out`, as upstream does. Babysit, Opening a PR and Multi-phase plan descriptions follow the short playbooks. Configured-model wording stays, and Statechart and video stay unavailable. Upstream's worker.md sentence in guide 07 is replaced by the jstack child rule, because worker.md was declined.

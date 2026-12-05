@@ -56,7 +56,7 @@ In context, that's enough. [`/jstack-tdd`](https://github.com/juancamiloqhz/skil
 
 ## Clean before you commit
 
-The [Opening a PR playbook](https://github.com/juancamiloqhz/skills/blob/main/skills/jstack/jstack-juan-mode/playbooks/opening-a-pr.md) runs `/jstack-deslop` on the diff and external Unslop on PR and commit prose. Jstack includes adapted Deslop, Control CLI and Control UI packages; Unslop remains a separately discovered dependency. If a required helper is unavailable, name the gap instead of claiming its pass ran.
+The [Opening a PR playbook](https://github.com/juancamiloqhz/skills/blob/main/skills/jstack/jstack-juan-mode/playbooks/opening-a-pr.md) runs `/jstack-deslop` on the diff before each commit, and `/jstack-juan-mode` applies external Unslop to PR and commit prose. Jstack includes adapted Deslop, Control CLI and Control UI packages; Unslop remains a separately discovered dependency. If a required helper is unavailable, name the gap instead of claiming its pass ran.
 
 For prose, `/unslop` takes a target and any extra rules you have:
 

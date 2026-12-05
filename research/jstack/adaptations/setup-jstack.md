@@ -201,3 +201,6 @@ Checks:
 - Against a real catalog captured on Orbit, plus `search` responses for `gpt-6-astra`, `gpt-6.1-sol` and `claude-sonnet-5-5`, main reproduces `configuration ...: 'type'`. The fix validates, writes and resolves a configuration using the seat shapes from the report: claudeAgent `effort`, cursor `reasoning` and `reasoning_effort`, grok `fastMode` and `contextWindow`, a Mythos `default` effort and an OpenCode `t3:default` variant.
 - Orbit's own saved file still fails, correctly. Its Codex `gpt-6.1-sol` and `gpt-6-astra` seats are not returned by a Codex search, because those models are now offered under `cursor`. The saved file was read, not changed. The omarchy-mac configuration was not available here.
 
+## Orchestrate retirement, 2026-12-05
+
+The introductory coverage sentence drops Orchestrate after batch 4 retired it; see the [batch 4 record](../evaluations/upstream-batch-4-2026-12-05/README.md). Setup steps, the ten roles including `hardest tasks`, configuration resolution and saved settings are unchanged.

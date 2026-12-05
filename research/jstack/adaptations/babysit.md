@@ -35,3 +35,9 @@ Compared the complete playbook with `pstack/skills/poteto-mode/playbooks/babysit
 ## Fork identity and polling deadlines, 2026-10-25
 
 The [selected upstream tool update](../evaluations/upstream-tool-fixes/README.md) adopts fork identity and the remaining-deadline sleep cap from `99b609a72323b70204eab407c622f436e858e112`. Preserve the existing one-shot executable, immediate incomplete-query result, cursor guards and host-owned watches. Its source comparison and failing-before/passing-after tests account for all changed watcher files. No playbook step, model choice, dependency or merge authority changes.
+
+## Batch 4 short form, 2026-12-05
+
+Ported the six-bullet Babysit from `aaeb0ea3a0584995aa8f55ce44c6c5259414b896` (decision `2026-11-20-coordination-playbooks`); see the [batch 4 record](../evaluations/upstream-batch-4-2026-12-05/README.md). Adopted: three modes (`background` is gone), mode declared in the first line, never rebase, retarget or force-push from inside a babysit, conflicts reported with the drift sweep, one fresh build for flake, skeptical Bugbot triage with safe reply commands, and owner approval as a wait. The owner-rebase exception moved to Autopilot-full step 2, as upstream did.
+
+Retained differences: the watcher's `--owner/--repo/--pr` invocation, manual dependency install and single-pass `WAITING` semantics; parent-owned `link_pull_request`, `watch_pull_request` and `unwatch_pull_request` in place of `/loop`; one stop rule for `drive` (`READY`, queued `WAITING`/`merge-queue`, or Origin green with no blockers), because a single-pass watcher needs an explicit point to stop rearming; Origin's `checks` command without `--watch`; the task-authority sentence for fixes, pushes and replies; and the route to Shipping for an explicit merge request. The queued-stack frozen list, sanctioned follow-up PR, pass-count heuristics and watcher pagination notes left with upstream's long form.

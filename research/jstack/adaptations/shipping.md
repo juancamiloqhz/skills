@@ -17,3 +17,7 @@ Preserve the current source's six steps in order, their headings, independent ve
 | Step 6 | Reconcile links, unwatch on handoff, retain unresolved evidence/worktrees and keep cleanup/installation separate. | T3 lifecycle and repository retention policy. No installation or cleanup occurs in this update. |
 
 The [current evaluation](../evaluations/shipping-sequence/README.md) accounts for the complete Shipping, Opening and Babysit source changes and separates actual Git execution from hypothetical controller decisions. No model roles, configuration files, manifest pins or reviewed checkpoint change. Bro/Ketchup adoption and the broader Autopilot source updates remain separate work.
+
+## Batch 4 update, 2026-12-05
+
+Compared with Shipping at `aaeb0ea3a0584995aa8f55ce44c6c5259414b896`; see the [batch 4 record](../evaluations/upstream-batch-4-2026-12-05/README.md). Adopted the step 5 wording: pass the run's PR numbers bottom-to-top in `--stack-prs`, and pass the same list on every rerun. Jstack keeps the parent-owned watch in place of `/loop` and the single-pass watcher note.

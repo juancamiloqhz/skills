@@ -19,3 +19,9 @@ Preserve the current seven steps and headings, root-versus-owner responsibilitie
 | Step 7 | Use Pause safely for actual cancellation, in-flight-write reconciliation, owned watches and scoped schedule teardown. | A zero-writes instruction is not proof of shutdown. Preserves the existing host stop boundary. |
 
 [Current coordinated evaluation](../evaluations/autopilot-update/README.md) separates executed Git mechanics, planning structure, hypothetical decisions and helper output. Existing role keys, saved configuration, package notice and shared reviewed checkpoint stay unchanged. The manifest adds Ketchup/Bro context paths without moving the partially updated mode tree's adaptation pin.
+
+## Batch 4 update, 2026-12-05
+
+Compared with Autopilot-full at `aaeb0ea3a0584995aa8f55ce44c6c5259414b896`; see the [batch 4 record](../evaluations/upstream-batch-4-2026-12-05/README.md). Adopted: the owner rebases its own branch and publishes it with `git push --force-with-lease` where Babysit says to report a rebase (moved from Babysit, as upstream did); fix rounds also rebase for a known concurrent change to the same files; push each finished unit before starting the next; a wording-only change gets no verifier; the demonstrated-blocker rule (block only for a failing run at the head, a wrong shipped doc or a bug a user would hit, and not for a problem the base already has unless the PR copies or newly reaches it); parked follow-ups in the reply. The last four carry the `2026-11-01-autopilot-coordination` semantics that decision `2026-11-20-coordination-playbooks` asked to take.
+
+Retained differences: all earlier T3 adaptations; plus "send blocking findings to the owner and never push a fix yourself, because each branch has one writer", which keeps the one-writer topology the jstack root record and worktree isolation depend on.
